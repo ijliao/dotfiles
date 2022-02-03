@@ -9,8 +9,13 @@
 	undo = reset --soft HEAD^
 [core]
 	preloadindex = yes
+	pager = delta
 [color]
 	ui = auto
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
 [diff]
 	algorithm = histogram
 [fetch]
