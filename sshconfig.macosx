@@ -1,0 +1,8 @@
+# for MacOSX
+Host *
+    IgnoreUnknown UseKeychain
+    UseKeychain yes
+
+    ControlMaster auto
+    ControlPath /tmp/ssh-%i-%C
+    ControlPersist 10m

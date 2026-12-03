@@ -1,0 +1,5 @@
+# for linux systemd
+Host *
+    ControlMaster auto
+    ControlPath /run/user/%i/ssh-%C
+    ControlPersist 10m
