@@ -1,0 +1,22 @@
+Host *
+    GSSAPIAuthentication no
+    Ciphers aes128-gcm@openssh.com,aes256-gcm@openssh.com,chacha20-poly1305@openssh.com
+    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
+
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/id_ed25519
+
+    ServerAliveInterval 300
+    ServerAliveCountMax 3
+
+# for linux systemd
+Match exec "test -d /run/user"
+    ControlMaster auto
+    ControlPath /run/user/%i/ssh-%C
+    ControlPersist 10m
+
+# for MacOSX
+Match exec "test -d /Users -a ! -d /run/user"
+    ControlMaster auto
+    ControlPath /tmp/ssh-%i-%C
+    ControlPersist 10m
