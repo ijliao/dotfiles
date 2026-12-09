@@ -71,7 +71,13 @@ else
   vnoremap <silent> <Enter> :EasyAlign<Enter>
 
   " beancount
-  let b:beancount_root = '~/beancount/main.bean'
-  autocmd FileType beancount inoremap . .<C-O>:AlignCommodity<CR>
-  autocmd FileType beancount inoremap <Tab> <c-x><c-o>
+  augroup vimrc_beancount
+    autocmd!
+    autocmd FileType beancount let b:beancount_root = expand('~/beancount/main.bean')
+    autocmd FileType beancount inoremap <buffer> . .<C-O>:AlignCommodity<CR>
+    autocmd FileType beancount inoremap <buffer> <Tab> <c-x><c-o>
+    if has('python3')
+      autocmd FileType beancount ++once py3 import os, sys; p = os.path.expanduser(f'~/.local/share/beancount-venv/lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages'); os.path.isdir(p) and p not in sys.path and sys.path.insert(0, p)
+    endif
+  augroup END
 endif
