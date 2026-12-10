@@ -11,10 +11,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
 #ZSH_THEME="robbyrussell"
-POWERLEVEL9K_MODE="nerdfont-complete"
-ZSH_THEME="powerlevel10k/powerlevel10k"
-POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(dir vcs)
-POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(status)
+# Prompt 交由 Starship 接管
+ZSH_THEME=""
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -138,3 +136,6 @@ setopt HIST_REDUCE_BLANKS
 
 # requested by tmuxp
 export DISABLE_AUTO_TITLE='true'
+
+# Starship prompt
+(( $+commands[starship] )) && eval "$(starship init zsh)"

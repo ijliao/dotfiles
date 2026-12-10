@@ -1,0 +1,64 @@
+# Starship Prompt 設定（經典 p10k Powerline 連線箭頭 + Nerd Fonts + ANSI 色盤）
+
+add_newline = false
+# 1 vCPU / 1 GB 主機冷快取時 git status 偶爾會超過預設 500ms
+command_timeout = 2000
+
+format = '$os$hostname[](fg:white bg:blue)$directory($git_branch$git_status[](fg:green)) '
+
+right_format = '$status'
+
+[os]
+disabled = false
+style = 'bg:white fg:black'
+format = '[ $symbol]($style)'
+
+[os.symbols]
+Ubuntu = ''
+Macos = ''
+Linux = ''
+Windows = ''
+
+[hostname]
+ssh_only = false
+ssh_symbol = ''
+style = 'bg:white fg:black bold'
+format = '[ $hostname ]($style)'
+
+[directory]
+style = 'bg:blue fg:black bold'
+# 非 git 目錄直接收尾；git 目錄透過 repo_root_format 銜接綠色 git 色塊，避免尾端多出空箭頭
+format = '[  $path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:blue)'
+repo_root_style = 'bg:blue fg:black bold'
+before_repo_root_style = 'bg:blue fg:black bold'
+repo_root_format = '[  $before_root_path$repo_root$path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:blue bg:green)'
+truncation_length = 3
+truncate_to_repo = false
+read_only = ' '
+read_only_style = 'bg:blue fg:red bold'
+
+[git_branch]
+symbol = ''
+style = 'bg:green fg:black bold'
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = 'bg:green fg:black bold'
+format = '([$all_status$ahead_behind]($style))'
+behind = ' ${count} '
+ahead = ' ${count} '
+diverged = ' ${behind_count}  ${ahead_count} '
+conflicted = '=${count} '
+deleted = ' ${count} '
+renamed = '»${count} '
+modified = ' ${count} '
+staged = ' ${count} '
+untracked = ' ${count} '
+stashed = ' ${count} '
+
+[status]
+disabled = false
+style = 'bg:red fg:white bold'
+success_symbol = '[](fg:black)[  ](bg:black fg:green bold)'
+symbol = '[](fg:red)[  ](bg:red fg:white bold)'
+format = '[$symbol($common_meaning$signal_name$maybe_int )]($style)'
